@@ -28,8 +28,6 @@ xcodebuild -create-xcframework \
     -library ./build/macosx_catalyst/libdatachannel.a -headers include \
     -library ./build/visionos/libdatachannel.a -headers include \
     -library ./build/visionsimulator/libdatachannel.a -headers include \
-    -library ./build/watchos/libdatachannel.a -headers include \
-    -library ./build/watchsimulator/libdatachannel.a -headers include \
     -output libdatachannel.xcframework
 
 bash scripts/build/build-licenses.sh

@@ -7,7 +7,7 @@ import json
 import os
 from pathlib import Path
 root = Path.cwd()
-dependencies = ['.package(path: "../..")']
+dependencies = ['.package(name: "libdatachannel-xcframework", path: "../..")']
 products = ['.product(name: "libdatachannel", package: "libdatachannel-xcframework")']
 source = (root/'tests/smoke.swift').read_text()
 if os.environ.get('SRT_PACKAGE_PATH'):

@@ -20,12 +20,13 @@ and can also be used independently.
 | macOS | 11.0 | arm64 |
 | Mac Catalyst | 14.0 | arm64 |
 | visionOS / Simulator | 1.3 | arm64 |
-| watchOS | 8.0 | arm64_32, armv7k |
-| watchOS | 26.0 | arm64 |
-| watchOS Simulator | 8.0 | arm64 |
 
-There are ten slices and twelve architecture variants. The watchOS device
-slice combines all three architectures. Intel slices are not included.
+There are eight arm64 slices. Intel slices are not included.
+watchOS slices are no longer distributed starting with v0.24.9.
+The ICE transport relies on BSD sockets. Apple’s
+[TN3135: Low-level networking on watchOS](https://developer.apple.com/documentation/technotes/tn3135-low-level-networking-on-watchos)
+states: “The BSD sockets API doesn’t work for networking on watchOS under any circumstances.”
+Compiling a watchOS slice does not establish usable runtime networking.
 The minimums account for the upstream Swift package and the compiler's Apple
 silicon deployment requirements.
 
@@ -64,7 +65,7 @@ Individual steps are also available:
 
 ```sh
 ./build.sh prepare
-./build.sh build watchos
+./build.sh build macosx
 ./build.sh build             # All platforms
 ./build.sh package
 ./build.sh local

@@ -12,8 +12,6 @@ framework = root/'libdatachannel.xcframework'
 openssl = Path(os.environ.get('OPENSSL_XCFRAMEWORK', str(root/'build/dependencies/OpenSSL.xcframework')))
 slices = plistlib.loads((framework/'Info.plist').read_bytes())['AvailableLibraries']
 targets = {
-    'watchos-arm64_arm64_32_armv7k': ('watchos', 'arm64-apple-watchos26.0,arm64_32-apple-watchos8.0,armv7k-apple-watchos8.0'),
-    'watchos-arm64-simulator': ('watchsimulator', 'arm64-apple-watchos8.0-simulator'),
     'ios-arm64-maccatalyst': ('macosx', 'arm64-apple-ios14.0-macabi'),
     'ios-arm64': ('iphoneos', 'arm64-apple-ios13.0'),
     'ios-arm64-simulator': ('iphonesimulator', 'arm64-apple-ios14.0-simulator'),
@@ -25,7 +23,6 @@ targets = {
 }
 assert {item['LibraryIdentifier'] for item in slices} == set(targets)
 platforms = {
-    'watchos-arm64_arm64_32_armv7k': 4, 'watchos-arm64-simulator': 9,
     'macos-arm64': 1, 'ios-arm64': 2, 'tvos-arm64': 3,
     'ios-arm64-maccatalyst': 6, 'ios-arm64-simulator': 7,
     'tvos-arm64-simulator': 8, 'xros-arm64': 11,
@@ -34,8 +31,6 @@ platforms = {
 
 def dependency(name):
     identifiers = {
-        'watchos-arm64_arm64_32_armv7k': 'watchos-arm64_arm64_32_armv7k',
-        'watchos-arm64-simulator': 'watchos-arm64_x86_64-simulator',
         'ios-arm64-maccatalyst': 'ios-arm64_x86_64-maccatalyst',
         'ios-arm64-simulator': 'ios-arm64_x86_64-simulator',
         'tvos-arm64-simulator': 'tvos-arm64_x86_64-simulator',
@@ -86,4 +81,4 @@ for name, platform in [('macos-arm64', 'macosx'), ('ios-arm64-maccatalyst', 'mac
         '-I',str(directory/'Headers'),'-I',str(root/'build/dependencies/sdk'/platform/'include'),
         str(root/'tests/dtls-loopback.cpp'),str(directory/'libdatachannel.a'),'-F',str(dependency(name)),'-framework','OpenSSL','-Wl,-rpath,'+str(dependency(name)),'-o',str(executable)],check=True)
     subprocess.run([str(executable), os.environ.get('EXPECTED_OPENSSL_VERSION', '3.3.3')],check=True,timeout=35)
-print('All ten slices (twelve architecture variants) and both DTLS/SCTP runtime checks passed.',flush=True)
+print('All eight slices (eight architecture variants) and both DTLS/SCTP runtime checks passed.',flush=True)
