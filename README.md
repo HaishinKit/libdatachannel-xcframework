@@ -230,7 +230,7 @@ checks create peers and exchange a message over DTLS/SCTP. Set
 `OPENSSL_XCFRAMEWORK` and `EXPECTED_OPENSSL_VERSION` to test another upstream
 3.x artifact. The combined SwiftPM test checks that both projects resolve one
 OpenSSL package and that the executable links one dynamic OpenSSL framework.
-Device/simulator runtime, on-watch networking, and App Store archive validation
+Device/simulator runtime and App Store archive validation
 are not covered by these host-side tests.
 
 ## 📄 License and app redistribution
