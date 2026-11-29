@@ -20,8 +20,7 @@ COMPONENTS = [
 ]
 OUTPUTS = ['THIRD-PARTY-LICENSES.txt', 'SOURCE-NOTICE.txt', 'SOURCES.json', 'libdatachannel-sources.zip']
 BUILDS = ['iphoneos', 'iphonesimulator', 'appletvos', 'appletvsimulator', 'macosx',
-          'macosx_catalyst', 'visionos', 'visionsimulator', 'watchos-arm64',
-          'watchos-arm64_32', 'watchos-armv7k', 'watchsimulator']
+          'macosx_catalyst', 'visionos', 'visionsimulator']
 
 
 def git(directory, *args):

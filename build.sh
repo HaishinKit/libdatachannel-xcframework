@@ -7,7 +7,7 @@ usage() {
 Usage: ./build.sh [command] [argument]
   all                 Prepare, build all platforms, package, and select local manifest (default)
   prepare             Fetch pinned sources and prepare OpenSSL
-  build [platform]    Build all or one of: ios tvos macosx macosx_catalyst visionos watchos
+  build [platform]    Build all or one of: ios tvos macosx macosx_catalyst visionos
   package             Assemble XCFramework and ZIP from built libraries
   local               Select the local development Package.swift
   verify              Check all slices and run the SwiftPM consumer test (local manifest required)
@@ -25,10 +25,10 @@ prepare() {
 build_platforms() {
   local platform=${1:-all}
   case "$platform" in
-    all) for platform in ios tvos macosx macosx_catalyst visionos watchos; do
+    all) for platform in ios tvos macosx macosx_catalyst visionos; do
            bash "scripts/build/build-$platform.sh"
          done ;;
-    ios|tvos|macosx|macosx_catalyst|visionos|watchos) bash "scripts/build/build-$platform.sh" ;;
+    ios|tvos|macosx|macosx_catalyst|visionos) bash "scripts/build/build-$platform.sh" ;;
     *) echo "Unknown platform: $platform" >&2; exit 2 ;;
   esac
 }
