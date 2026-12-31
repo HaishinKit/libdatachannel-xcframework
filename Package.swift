@@ -7,7 +7,7 @@ let package = Package(
     products: [.library(name: "libdatachannel", targets: ["RTC"])],
     dependencies: [.package(url: "https://github.com/krzyzanowskim/OpenSSL-Package.git", "3.3.3001"..<"4.0.0")],
     targets: [
-        .binaryTarget(name: "libdatachannel", url: "https://github.com/HaishinKit/libdatachannel-xcframework/releases/download/v0.25.0/libdatachannel.xcframework.zip", checksum: "4c74e91ef9d8231a7185a8f0322711a48f1b11ce2453aaf7228af33ed59d6379"),
+        .binaryTarget(name: "libdatachannel", url: "https://github.com/HaishinKit/libdatachannel-xcframework/releases/download/v0.25.1/libdatachannel.xcframework.zip", checksum: "4a5cca45285df6876a9c6ec6b71199afd1239f7ae06e4e5d66cb5e79978f9f41"),
         .target(name: "RTC", dependencies: ["libdatachannel", .product(name: "OpenSSL", package: "OpenSSL-Package")],
                 linkerSettings: [.linkedLibrary("c++")])
     ]
